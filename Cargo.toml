@@ -1,0 +1,12 @@
+[package]
+name = "twmx"
+version = "0.1.0"
+edition = "2024"
+authors = ["Artur Waz <me@wazart.biz>"]
+description = "Tiling window manager for X11"
+license = "MIT"
+
+[dependencies]
+x11 = { version = "2.21", features = ["xlib", "xinerama"] }
+libc = "0.2.176"
+nix = { version = "0.30.1", features = ["process", "signal"] }
