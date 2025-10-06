@@ -1,10 +1,34 @@
 # TWMX - Tiling Window Manager for X11
 
-This is a minimal, fast, and configurable tiling window manager for X11.
+A minimal, fast, and configurable tiling window manager for X11 written in Rust.
 
-## About
+## Description
 
-TWMX is a tiling window manager for X11 written in Rust, leveraging Rust's memory safety and modern language features.
+TWMX (Tiling Window Manager for X11) is a modern window manager designed for efficiency and productivity. Built with Rust's memory safety guarantees and performance characteristics, TWMX provides a clean, distraction-free environment for power users who demand precise control over their desktop workflow.
+
+### Key Philosophy
+
+- **Simplicity**: Clean, minimal codebase focused on core functionality
+- **Performance**: Leverages Rust's zero-cost abstractions and memory safety
+- **Reliability**: Strong type system and explicit error handling prevent crashes
+- **Configurability**: Flexible configuration system for personalized workflows
+
+### What Makes TWMX Different
+
+Unlike traditional stacking window managers, TWMX automatically arranges windows in a tiled layout, maximizing screen real estate and eliminating the need for manual window positioning. This approach is particularly beneficial for:
+
+- **Developers**: Multiple terminal windows and code editors side-by-side
+- **Power Users**: Efficient multitasking with keyboard-driven navigation
+- **Minimalists**: Clean, distraction-free desktop environment
+- **Productivity Enthusiasts**: Optimized workflows with minimal mouse usage
+
+### Technical Highlights
+
+- **Memory Safe**: Rust's ownership system prevents buffer overflows and memory leaks
+- **X11 Native**: Direct X11 integration for maximum compatibility and performance
+- **Multi-Monitor Ready**: Built-in support for Xinerama multi-monitor setups
+- **EWMH Compliant**: Follows Extended Window Manager Hints standards
+- **Lightweight**: Minimal resource footprint compared to desktop environments
 
 ### Current Status
 
@@ -53,11 +77,24 @@ sudo dnf install libX11-devel libXinerama-devel
 ### Build Instructions
 
 ```bash
-cd rust_version
 cargo build --release
 ```
 
 The compiled binary will be at `target/release/twmx`.
+
+### Docker Build
+
+You can also build TWMX using Docker:
+
+```bash
+# Build the Docker image
+docker build -t twmx .
+
+# Run the container and extract the binary
+docker run --rm -v $(pwd)/out:/app/out twmx cp /app/out/twmx /app/out/
+```
+
+The executable will be available in the `out/` directory on your host system.
 
 ## Installation
 
@@ -95,13 +132,18 @@ Place your `twmxrc` configuration file in one of these locations:
 ## Project Structure
 
 ```
-rust_version/
+tiling_window_manager/
 ├── Cargo.toml          # Rust package configuration
+├── Cargo.lock          # Dependency lock file
+├── Dockerfile          # Docker build configuration
+├── .dockerignore       # Docker ignore patterns
+├── build.sh            # Build script
+├── LICENSE             # MIT License
 ├── src/
 │   ├── main.rs         # Main window manager logic
 │   ├── types.rs        # Type definitions and constants
-│   ├── parser.rs       # Configuration parser
-│   └── wm_functions.rs # Window manager functions
+│   └── parser.rs       # Configuration parser
+├── target/             # Build artifacts (generated)
 └── README.md           # This file
 ```
 
